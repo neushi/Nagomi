@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src blob:; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Safari ローカルフォント読み込みテスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px;max-width:980px;color:#202b30;background:#fff;font:15px/1.55 system-ui,sans-serif}h1{font-size:24px;margin:0 0 8px;color:#214d68}h2{font-size:16px;margin:0;color:#214d68}.panel{padding:14px;border:1px solid #ccd9dd;border-radius:8px;margin:12px 0;background:#f5f8f9}label{display:block;font-weight:600;margin:8px 0 4px}button,select,input{font:inherit}button{border:1px solid #7896a3;background:white;padding:7px 13px;border-radius:5px;cursor:pointer}button:disabled{opacity:.5;cursor:default}select{max-width:100%;padding:5px}p{margin:5px 0}.note{color:#4d626c;font-size:13px}.result{padding:11px 0;border-top:1px solid #cbd9dd;break-inside:avoid}.resulthead{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}.status{font-size:13px;font-weight:600;overflow-wrap:anywhere}.status.ok{color:#17653a}.status.fail{color:#9b332c}.sample{font-size:29px;line-height:1.55;color:#111;font-weight:400;margin:4px 0}.sample rt{font-size:.46em}.sample p{margin:0}.baseline{font-family:"Hiragino Kaku Gothic ProN",sans-serif}.local{font-family:"YuKyokasho Yoko","游教科書体 横用","YuKyokasho","游教科書体","Hiragino Kaku Gothic ProN",sans-serif}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.details{font-size:12px;color:#495860;overflow-wrap:anywhere;white-space:pre-wrap}.warn{color:#91452a}#selection[hidden]{display:none}@page{size:A4 portrait;margin:13mm}@media print{body{margin:0;padding:0;max-width:none;font-size:10pt}.panel,.actions,.note.noprint{display:none!important}h1{font-size:15pt}.result{padding:5px 0}.sample{font-size:19pt}.status,.details{font-size:8pt}h2{font-size:11pt}}
+</style>
+</head>
+<body>
+<h1>ローカルフォント読み込みテスト</h1>
+<p class="note noprint">SafariとChromeで同じファイルを選び、どの方式で游教科書体が表示できるか調べます。フォントファイルはこのページのメモリ内でのみ扱います。外部通信・保存・書き出しの機能はありません。</p>
+<div class="panel">
+<label for="file">1. Macに入っているフォントファイルを選択する</label>
+<input id="file" type="file" accept=".ttc,.otc,.ttf,.otf,.woff,.woff2,font/*">
+<p class="note">Font Bookで「游教科書体 横用」→ 対象の書体を選択して「Finderに表示」が利用できる場合は、そこで場所を確認。Kyokasho.ttc など、元のフォントファイルを選択します。</p>
+<div id="selection" hidden>
+<label for="face">2. コレクション内の書体</label>
+<select id="face"></select>
+<p class="note">横書き用の Medium が見つかれば自動で選択します。</p>
+</div>
+<div class="actions"><button id="run" disabled>読み込みを試す</button><button id="clear" disabled>読み込み解除</button><button id="print" disabled>印刷テスト</button></div>
+<p id="fileinfo" class="details" aria-live="polite">未選択</p>
+</div>
+<p class="note noprint">成功表示だけで字形が正しいとは限りません。Safariのインスペクタでフォント名と「き・さ・底」の字形を比較してください。名前指定・番号指定はブラウザの対応によって失敗する場合があります。</p>
+<div id="results">
+<section class="result"><div class="resulthead"><h2>A　通常のCSS指定（比較用）</h2><span class="status">游教科書体を優先</span></div><div class="sample local">き さ ふ り　食 令 心 北 底<br><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。</div></section>
+<section class="result"><div class="resulthead"><h2>B　フォントファイルの直接読み込み</h2><span class="status" id="statB">未実行</span></div><div class="sample baseline" id="sampleB">き さ ふ り　食 令 心 北 底<br><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。</div><div class="details" id="detailB"></div></section>
+<section class="result"><div class="resulthead"><h2>C　コレクションの書体名を指定</h2><span class="status" id="statC">未実行</span></div><div class="sample baseline" id="sampleC">き さ ふ り　食 令 心 北 底<br><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。</div><div class="details" id="detailC"></div></section>
+<section class="result"><div class="resulthead"><h2>D　コレクションの書体番号を指定</h2><span class="status" id="statD">未実行</span></div><div class="sample baseline" id="sampleD">き さ ふ り　食 令 心 北 底<br><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。</div><div class="details" id="detailD"></div></section>
+<section class="result"><div class="resulthead"><h2>E　ヒラギノ角ゴ（比較用）</h2><span class="status">通常のゴシック体</span></div><div class="sample baseline">き さ ふ り　食 令 心 北 底<br><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。</div></section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let picked=null,faces=[],loaded=[],blobURL=null,generation=0;
+function cleanup(){
+  for(const font of loaded) document.fonts.delete(font);
+  loaded=[];
+  if(blobURL) URL.revokeObjectURL(blobURL);
+  blobURL=null;
+  for(const name of ['B','C','D']){
+    $('sample'+name).style.fontFamily='';
+    $('stat'+name).className='status';
+    $('stat'+name).textContent='未実行';
+    $('detail'+name).textContent='';
+  }
+  $('print').disabled=true;
+}
+function readFontNames(buffer){
+  const dv=new DataView(buffer), l=buffer.byteLength;
+  const valid=(o,n)=>Number.isSafeInteger(o)&&Number.isSafeInteger(n)&&o>=0&&n>=0&&o+n<=l;
+  const u16=o=>{if(!valid(o,2))throw new Error('font bounds');return dv.getUint16(o)};
+  const u32=o=>{if(!valid(o,4))throw new Error('font bounds');return dv.getUint32(o)};
+  const tag=o=>valid(o,4)?String.fromCharCode(...new Uint8Array(buffer,o,4)):'';
+  if(tag(0)!=='ttcf') return [];
+  const count=u32(8);
+  if(count<1||count>256||!valid(12,count*4))throw new Error('invalid collection');
+  const result=[];
+  for(let i=0;i<count;i++){
+    const pos=u32(12+i*4),num=u16(pos+4);
+    if(num>512||!valid(pos+12,num*16))throw new Error('invalid directory');
+    const names={};
+    for(let j=0;j<num;j++){
+      const rec=pos+12+j*16;
+      if(tag(rec)!=='name') continue;
+      const off=u32(rec+8),len=u32(rec+12);
+      if(!valid(off,len)||len<6)break;
+      const n=u16(off+2),start=off+u16(off+4);
+      if(!valid(off+6,n*12)||off+6+n*12>off+len)break;
+      const best={};
+      for(let k=0;k<n;k++){
+        const r=off+6+k*12, platform=u16(r),lang=u16(r+4),id=u16(r+6),size=u16(r+8),str=start+u16(r+10);
+        if(![1,2,4,6,16,17].includes(id)||!valid(str,size)||str+size>off+len||size>2048)continue;
+        let s;
+        try{s=new TextDecoder((platform===0||platform===3)?'utf-16be':'macintosh').decode(new Uint8Array(buffer,str,size)).replace(/\u0000/g,'').trim()}catch(e){continue}
+        const score=(platform===3?10:platform===0?8:1)+(lang===0x409?2:0);
+        if(s&&(!best[id]||score>best[id])){names[id]=s;best[id]=score}
+      }
+      break;
+    }
+    result.push({index:i,ps:names[6]||'',label:names[4]||[names[16]||names[1],names[17]||names[2]].filter(Boolean).join(' ')||'書体 '+(i+1)});
+  }
+  return result;
+}
+async function tryFont(key,source,description,token){
+  $('detail'+key).textContent=description;
+  $('stat'+key).textContent='読み込み中…';
+  const alias='LocalFontTest'+key+'_'+token;
+  try{
+    const font=new FontFace(alias,source);
+    await font.load();
+    if(generation!==token)return;
+    document.fonts.add(font);loaded.push(font);
+    $('sample'+key).style.fontFamily='"'+alias+'","Hiragino Kaku Gothic ProN",sans-serif';
+    $('stat'+key).className='status ok';
+    $('stat'+key).textContent='読み込み成功（字形は要確認）';
+  }catch(e){
+    if(generation!==token)return;
+    $('stat'+key).className='status fail';
+    $('stat'+key).textContent='失敗：'+(e.name||'Error')+' '+(e.message||'');
+  }
+}
+$('file').addEventListener('change',async()=>{
+  const token=++generation;
+  cleanup();picked=$('file').files[0]||null;faces=[];
+  $('face').replaceChildren();$('selection').hidden=true;
+  $('run').disabled=true;$('clear').disabled=!picked;
+  if(!picked){$('fileinfo').textContent='未選択';return}
+  const file=picked;
+  $('fileinfo').textContent=file.name+' / '+(file.size/1024/1024).toFixed(2)+' MiB';
+  try{const parsed=readFontNames(await file.arrayBuffer());if(generation!==token)return;faces=parsed;
+    if(faces.length){
+      for(const f of faces){const option=document.createElement('option');option.value=f.index;option.textContent=(f.index+1)+'：'+f.label+' / '+(f.ps||'名前なし');$('face').append(option)}
+      const preferred=faces.find(f=>/yoko|横用/i.test(f.label+' '+f.ps)&&/medium|ミディアム|regular|\bM\b/i.test(f.label+' '+f.ps))||faces.find(f=>/yoko|横用/i.test(f.label+' '+f.ps))||faces[0];
+      $('face').value=preferred.index;$('selection').hidden=false;
+      $('fileinfo').textContent+=' / '+faces.length+' 書体';
+    }
+  }catch(e){if(generation!==token)return;$('fileinfo').textContent+=' / 書体一覧の取得に失敗：'+e.message}
+  $('run').disabled=false;
+  await run();
+});
+async function run(){
+  if(!picked)return;
+  const token=++generation;
+  cleanup();
+  const file=picked,face=faces.find(f=>String(f.index)===$('face').value);
+  $('run').disabled=true;
+  try{
+    const buffer=await file.arrayBuffer();
+    if(generation!==token)return;
+    blobURL=URL.createObjectURL(file);
+    const tasks=[tryFont('B',buffer,'元ファイルのバイナリデータ（書体の個別指定なし）',token)];
+    if(face){
+      if(face.ps)tasks.push(tryFont('C','url("'+blobURL+'#'+encodeURIComponent(face.ps)+'")','PostScript名：'+face.ps,token));
+      else $('statC').textContent='PostScript名なし';
+      tasks.push(tryFont('D','url("'+blobURL+'#'+(face.index+1)+'")','コレクション内の番号（1始まり）：'+(face.index+1),token));
+    }else{
+      $('statC').textContent='コレクション以外のため対象外';
+      $('statD').textContent='コレクション以外のため対象外';
+    }
+    await Promise.all(tasks);
+  }catch(e){if(generation===token)$('fileinfo').textContent+=' / '+e.message}
+  finally{if(generation===token){$('run').disabled=false;$('print').disabled=false}}
+}
+$('run').onclick=run;
+$('face').onchange=run;
+$('clear').onclick=()=>{++generation;cleanup();picked=null;faces=[];$('file').value='';$('face').replaceChildren();$('selection').hidden=true;$('run').disabled=true;$('clear').disabled=true;$('fileinfo').textContent='未選択'};
+$('print').onclick=()=>window.print();
+</script>
+</body>
+</html>
