@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>文節改行の比較テスト</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#172b3b;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1300px;margin:auto;padding:24px}
+h1{font-size:26px;margin:0 0 5px}p{margin:6px 0}
+#support{padding:9px 13px;background:#e6edf5;border-radius:7px;margin:14px 0}
+#support.yes{background:#e1f2e9;color:#185737}#support.no{background:#ffefdc;color:#833d11}
+.controls{background:white;padding:16px;border:1px solid #d6dfe8;border-radius:10px}
+label{font-weight:bold}input[type=range]{width:min(420px,100%);vertical-align:middle}
+textarea{width:100%;font:inherit;resize:vertical;border:1px solid #a2b6c7;border-radius:6px;padding:8px;margin-top:6px}
+button{font:inherit;cursor:pointer;padding:4px 12px;border:1px solid #9cabb9;border-radius:6px;background:white}
+.test{background:white;border:1px solid #d6dfe8;border-radius:10px;margin-top:16px;padding:16px}
+h2{font-size:17px;margin:0 0 10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.column{min-width:0;overflow-x:auto}
+.caption{font-weight:bold;font-size:14px;margin-bottom:6px}
+.sample{width:var(--sample-width,9em);font-family:"UD Digi Kyokasho NK-R","游教科書体","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-size:24px;line-height:1.7;word-break:normal;overflow-wrap:normal;white-space:normal;padding:0;outline:1px solid #a8bac9;background:#f9fcff;min-height:1.7em}
+.phrase{word-break:auto-phrase;background:#f0faf3;outline-color:#88bc9b}
+rt{font-size:.52em}
+.blank{display:inline-block;min-width:2em;border-bottom:1px solid #536478;color:transparent}
+small{color:#4b6073}
+@media(max-width:640px){main{padding:12px}.pair{gap:10px}.test{padding:10px}}
+</style>
+</head>
+<body><main>
+<h1>日本語の文節改行 比較テスト</h1>
+<p>左右の文章は同一です。右側だけ CSS の <code>word-break: auto-phrase</code> を指定しています。</p>
+<div id="support" role="status"></div>
+<div class="controls">
+<label for="width">文章の幅：<output id="val">9.0</output> 字程度</label>
+<input id="width" type="range" min="5" max="22" value="9" step=".25">
+<button id="reset">幅を戻す</button>
+<p><small>幅を少しずつ変えると、どこで自動改行されるか比較できます。「対応」はCSS指定が受理されるかの判定で、文節の正しさを保証するものではありません。</small></p>
+<label for="custom">自由入力（下の最初の比較に反映）</label>
+<textarea id="custom" rows="2">私は毎朝電車で学校へ行きます。</textarea>
+</div>
+<div id="tests"></div>
+<p><small>このテストはブラウザ標準機能のみを使用します。外部のライブラリ、フォント、ネットワーク通信は使用しません。「なごみ」本体ではなく独立した確認用ファイルです。</small></p>
+</main>
+<script>
+const examples=[
+ ["自由入力",""],
+ ["一般的な文章","来週の日曜日に友達と京都の美術館へ行く予定です。"],
+ ["教科書の例文","日本に来てから毎日日本語の勉強をしています。"],
+ ["文節の境界が難しい文章","昨日買った新しい自転車に乗って駅まで行きました。"],
+ ["固有名詞・長い単語","窓ぎわのトットちゃんを図書館で読みました。"],
+ ["ふりがなを含む文章","<ruby>私<rt>わたし</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。"],
+ ["ふりがな・空欄を含む文章","<ruby>私<rt>わたし</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>（<span class='blank'>で</span>）<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。"]
+];
+const tests=document.getElementById("tests");
+examples.forEach(([name,content],i)=>{
+ const group=document.createElement("section");group.className="test";
+ group.innerHTML='<h2></h2><div class="pair"><div class="column"><div class="caption">通常の改行（normal）</div><div class="sample"></div></div><div class="column"><div class="caption">文節の自動改行（auto-phrase）</div><div class="sample phrase"></div></div></div>';
+ group.querySelector("h2").textContent=name;
+ group.querySelectorAll(".sample").forEach(el=>{el.innerHTML=content;if(i===0)el.classList.add("custom-sample")});
+ tests.appendChild(group);
+});
+const supported=CSS.supports("word-break","auto-phrase");
+const box=document.getElementById("support");
+box.className=supported?"yes":"no";
+box.textContent=supported?"このブラウザは auto-phrase をCSSとして認識しています。":"このブラウザは auto-phrase を認識していません。左右が同じになるのが通常です。";
+const w=document.getElementById("width");
+function updateWidth(){document.documentElement.style.setProperty("--sample-width",w.value+"em");document.getElementById("val").textContent=Number(w.value).toFixed(2)}
+function updateText(){document.querySelectorAll(".custom-sample").forEach(el=>{el.textContent=document.getElementById("custom").value})}
+w.addEventListener("input",updateWidth);
+document.getElementById("reset").addEventListener("click",()=>{w.value=9;updateWidth()});
+document.getElementById("custom").addEventListener("input",updateText);
+updateWidth();updateText();
+</script></body></html>
