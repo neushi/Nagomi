@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>なごみ · 体験版31号 | なごみsoft 謹製</title>
+<title>なごみ · 体験版32号 | なごみsoft 謹製</title>
 <meta name="author" content="なごみsoft">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <style>
@@ -96,7 +96,7 @@ button.font-unconfirmed:hover{background:#b91c1c;color:#fff;border-color:#991b1b
 </style>
 </head>
 <body>
-<nav id="toolbar"><span id="brand"><span class="brand-tagline">ふりがな付き日本語教材作成ツール</span><span class="brand-line"><span class="brand-name">なごみ</span><span class="brand-edition">· 体験版31号</span></span></span><button id="prev">戻る</button><button id="next" class="primary">次へ →</button><div id="pageControls" role="group" aria-label="ページ移動"><button id="pagePrev" type="button" title="解答を飛ばして前ページへ（Shift＋←／↑）" aria-keyshortcuts="Shift+ArrowLeft Shift+ArrowUp">◀ 前ページ</button><button id="pageNext" type="button" title="解答を飛ばして次ページへ（Shift＋→／↓）" aria-keyshortcuts="Shift+ArrowRight Shift+ArrowDown">次ページ ▶</button></div><button id="reset">最初から</button><button id="full">全画面</button><button id="editBtn">教材を編集</button><button id="printBtn">印刷・PDF</button><button id="fontBtn">教科書体</button><button id="aboutBtn">このツールについて</button><div id="sizeControls" role="group" aria-label="文字サイズの調整"><button id="sizeMinus" type="button" title="文字サイズ上限を下げる" aria-label="文字サイズ上限を下げる">−</button><span id="sizeLimit" aria-live="polite">文字上限 100%</span><button id="sizePlus" type="button" title="文字サイズ上限を上げる" aria-label="文字サイズ上限を上げる">＋</button><button id="sizeMax" type="button" aria-pressed="false" title="ページに収まる最大サイズに自動調整">最大化</button><button id="sizeReset" type="button" title="文字サイズ上限を100%に戻す">標準</button><span id="sizeWarn" role="status"></span></div><span id="status" aria-live="polite"></span></nav>
+<nav id="toolbar"><span id="brand"><span class="brand-tagline">ふりがな付き日本語教材作成ツール</span><span class="brand-line"><span class="brand-name">なごみ</span><span class="brand-edition">· 体験版32号</span></span></span><button id="prev">戻る</button><button id="next" class="primary">次へ →</button><div id="pageControls" role="group" aria-label="ページ移動"><button id="pagePrev" type="button" title="解答を飛ばして前ページへ（Shift＋←／↑）" aria-keyshortcuts="Shift+ArrowLeft Shift+ArrowUp">◀ 前ページ</button><button id="pageNext" type="button" title="解答を飛ばして次ページへ（Shift＋→／↓）" aria-keyshortcuts="Shift+ArrowRight Shift+ArrowDown">次ページ ▶</button></div><button id="reset">最初から</button><button id="full">全画面</button><button id="editBtn">教材を編集</button><button id="printBtn">印刷・PDF</button><button id="fontBtn">教科書体</button><button id="aboutBtn">このツールについて</button><div id="sizeControls" role="group" aria-label="文字サイズの調整"><button id="sizeMinus" type="button" title="文字サイズ上限を下げる" aria-label="文字サイズ上限を下げる">−</button><span id="sizeLimit" aria-live="polite">100%</span><button id="sizePlus" type="button" title="文字サイズ上限を上げる" aria-label="文字サイズ上限を上げる">＋</button><button id="sizeMax" type="button" aria-pressed="false" title="ページに収まる最大サイズに自動調整">最大化</button><button id="sizeReset" type="button" title="文字サイズ上限を100%に戻す">標準</button><span id="sizeWarn" role="status"></span></div><span id="status" aria-live="polite"></span></nav>
 <main id="view"><div class="frame" id="presentFrame"><article class="stage" id="stage" tabindex="0" aria-label="教材スライド"></article></div></main>
 <section id="edit">
 <div class="edithead"><h2>教材を編集</h2><div class="actions"><button id="fontEditBtn">教科書体</button><button id="aboutEditBtn">このツールについて</button><button id="printEditBtn">印刷・PDF</button><button id="cancel">変更を破棄</button><button id="saveMd">原稿を保存 (.md)</button><button id="save">HTMLとして保存</button><button id="apply" class="primary">変更を反映して発表</button></div></div>
@@ -223,7 +223,7 @@ button.font-unconfirmed:hover{background:#b91c1c;color:#fff;border-color:#991b1b
 <div class="promptbox"><details><summary>AI用の指示を確認する</summary><textarea id="promptText" autocomplete="off" spellcheck="false" readonly aria-label="AI変換用プロンプト"></textarea><span class="hint">自動接続ではなくコピー＆ペースト方式です。学生名などの個人情報を外部AIへ貼り付けないでください。</span></details></div>
 </div></section>
 <section class="panel"><div class="panelhead"><strong>プレビュー</strong><div class="actions"><button id="pPrev">◀</button><span id="pStatus" class="hint"></span><button id="pNext">▶</button><button id="pReveal">解答表示</button></div></div><div class="panelbody">
-<div class="frame previewFrame" id="previewFrame"><article class="stage" id="previewStage" aria-label="編集プレビュー"></article></div>
+<p class="hint" style="margin:0 0 6px">原稿のカーソル位置とプレビューのページは連動します。</p><div class="frame previewFrame" id="previewFrame"><article class="stage" id="previewStage" aria-label="編集プレビュー"></article></div>
 <div class="help"><b>記法一覧</b><br><span class="hint">実際の表示は「完成見本」の6〜10ページで確認できます。</span><br>
 <code># 見出し</code>　<code>## 小見出し</code><br>
 <code>**太字**</code>　<code>*斜体*</code>　<code>!赤字!</code><br>
@@ -298,8 +298,8 @@ button.font-unconfirmed:hover{background:#b91c1c;color:#fff;border-color:#991b1b
 <div class="aboutcontent">
 <p class="aboutlead"><b>日本語教師のための、簡易教材作成・提示ツールです。</b><br>文章を入力し、隠す部分を指定するだけで、クリックにより解答を順次表示する教材を作成できます。漢字のルビはAIで生成できます。プログラミングの知識は不要です。</p>
 <h3>教材を作る・授業で使う</h3>
-<ol><li>「教材を編集」で普通の日本語を入力し、隠したい箇所を指定します。</li><li>「AI用の指示をコピー」でChatGPTなどに原稿を渡し、ルビと文節境界（//）を付けた変換結果を原稿欄に貼り付けます。</li><li>プレビューで確認して発表、または「HTMLとして保存」します。</li><li>授業ではクリック、スペースキー、矢印キーなどで解答を順に表示します。「前ページ」「次ページ」または Shift＋矢印キー（←／↑で前、→／↓で次）で、解答を飛ばしてページを移動できます。移動先の解答は最初は非表示です。</li></ol>
-<p>完成見本の6〜10ページには、記法の入力例と実際の表示を載せています。</p><h3>文節の途中での改行を減らす</h3><p>改行してよい文節の境界に <code>//</code> を記入してください。指定した行は原則として // の位置だけで改行し、句読点や空白の位置でも // がなければ改行しません。記号は画面・印刷に表示されません。指定がない行は対応ブラウザで自動文節改行を行います。AI用の指示ではルビ付けと同時に文節境界の追加を依頼します。必要に応じて位置を修正してください。ルビ・隠す解答・コードの内部には追加しないでください。記号そのものを表示するには <code>\//</code> と記入します。長すぎるまとまりは授業画面では文字が自動縮小されます。印刷時に用紙の横幅を超えるまとまりだけは、はみ出しを防ぐため例外的に途中で折り返します。</p><h3>授業中の文字サイズ</h3><p>「−」「＋」で文字サイズの上限を10ポイントずつ変更できます。文字が多いページは自動で縮小します。「最大化」はページごとに縦・横に収まる最大サイズを探し、「標準」で初期設定に戻ります。ページ移動や解答表示をしても設定は維持され、解答の有無で文字サイズは変わりません。極端に文章量が多いときはページを分割してください。</p><h3>保存・受け渡し</h3>
+<ol><li>「教材を編集」で普通の日本語を入力し、隠したい箇所を指定します。</li><li>「AI用の指示をコピー」でChatGPTなどに原稿を渡し、ルビと文節境界（//）を付けた変換結果を原稿欄に貼り付けます。</li><li>原稿のカーソル位置に合わせてプレビューのページが切り替わります。プレビューの◀・▶でも原稿欄の該当ページの先頭に移動します。確認して発表、または「HTMLとして保存」します。</li><li>授業ではクリック、スペースキー、矢印キーなどで解答を順に表示します。「前ページ」「次ページ」または Shift＋矢印キー（←／↑で前、→／↓で次）で、解答を飛ばしてページを移動できます。移動先の解答は最初は非表示です。</li></ol>
+<p>完成見本の6〜10ページには、記法の入力例と実際の表示を載せています。</p><h3>文節の途中での改行を減らす</h3><p>改行してよい文節の境界に <code>//</code> を記入してください。指定した行は原則として // の位置だけで改行し、句読点や空白の位置でも // がなければ改行しません。記号は画面・印刷に表示されません。指定がない行は対応ブラウザで自動文節改行を行います。AI用の指示ではルビ付けと同時に文節境界の追加を依頼します。必要に応じて位置を修正してください。ルビ・隠す解答・コードの内部には追加しないでください。記号そのものを表示するには <code>\//</code> と記入します。長すぎるまとまりは授業画面では文字が自動縮小されます。印刷時に用紙の横幅を超えるまとまりだけは、はみ出しを防ぐため例外的に途中で折り返します。</p><h3>授業中の文字サイズ</h3><p>「−」「＋」で文字サイズの上限を10ポイントずつ変更できます。文字が多いページは自動で縮小します。「最大化」はページごとに縦・横に収まる最大サイズを探し、「標準」で初期設定に戻ります。現在の実際の倍率を表示し、上限に達しない場合は設定上限も併記します（最大化は「自動」）。ページ移動や解答表示をしても設定は維持され、解答の有無で文字サイズは変わりません。極端に文章量が多いときはページを分割してください。</p><h3>保存・受け渡し</h3>
 <p>作成した教材は、<b>表示・編集機能を内蔵した1個のHTMLファイル</b>として保存・配布できます。メール添付、USBメモリ、学校の共有フォルダなどで受け渡しできます（学校のファイル共有ルールに従ってください）。受け取った先生はブラウザで開くだけで表示・編集・再保存ができます。専用ソフトのインストールも授業中のネット接続も不要です。</p>
 <h3>教科書体・個人情報について</h3>
 <p>教科書体はOSのフォントを優先し、利用できない場合は内蔵のKlee Oneを使用します。Klee Oneは教科書体ではなく、字形が異なる場合があります。「教科書体」から詳細・Safariの注意事項・フォントの一時読み込みを確認できます。</p>
@@ -431,7 +431,36 @@ function inline(s,allow=true,depth=0){
   b+=s[i++];
  }flush();return f;
 }
-function splitSlides(s){let out=[],cur=[],fenced=false;for(const l of s.replace(/\r\n?/g,'\n').split('\n')){if(/^\s*```/.test(l))fenced=!fenced;if(!fenced&&/^\s*---\s*$/.test(l)){if(cur.some(x=>x.trim()))out.push(cur);cur=[];}else cur.push(l)}if(cur.some(x=>x.trim()))out.push(cur);return out.length?out:[['# 教材']]}
+// A single source of truth for slide contents and textarea offsets. Keep
+// fenced separators literal; ignore blank pages exactly as in earlier versions.
+function slideRecords(source){
+ const records=[];let cur=[],partStart=0,firstContent=-1,fenced=false,pos=0;
+ const push=()=>{if(firstContent!==-1)records.push({lines:cur,start:partStart,contentStart:firstContent});};
+ for(const line of source.split(/\r\n?|\n/)){
+  const start=pos,end=start+line.length;
+  const sep=source.startsWith('\r\n',end)?2:end<source.length?1:0;
+  pos=end+sep;
+  if(/^\s*```/.test(line))fenced=!fenced;
+  if(!fenced&&/^\s*---\s*$/.test(line)){
+   push();cur=[];firstContent=-1;partStart=pos;
+  }else{
+   if(firstContent===-1&&line.trim())firstContent=start;
+   cur.push(line);
+  }
+ }
+ push();
+ return records.length?records:[{lines:['# 教材'],start:0,contentStart:0}];
+}
+function splitSlides(s){return slideRecords(s).map(r=>r.lines);}
+function pageAtOffset(records,offset){
+ let index=0;
+ for(let i=1;i<records.length;i++){if(offset<records[i].start)break;index=i;}
+ return index;
+}
+function caretPage(a,records=slideRecords(a.value)){
+ const offset=a.selectionDirection==='backward'?a.selectionStart:a.selectionEnd;
+ return pageAtOffset(records,offset??0);
+}
 // Split the parsed tree at WBRs, including boundaries nested in emphasis.
  // Ruby, code and answers are already atomic in inline(), so no boundary can
  // split them. Recreate only formatting ancestors which span a boundary.
@@ -560,8 +589,8 @@ function fitText(stage){
 }
 function syncSizeControls(){
  const stage=$('stage'),actual=Number(stage.dataset.actualPercent||100);
- $('sizeLimit').textContent=autoSize?'文字上限 自動':'文字上限 '+sizeCap+'%';
- $('sizeLimit').title='現在の文字サイズ：'+actual+'%';
+ $('sizeLimit').textContent=autoSize?actual+'%（自動）':actual===sizeCap?actual+'%':actual+'%（上限'+sizeCap+'%）';
+ $('sizeLimit').title='現在の文字サイズ：'+actual+'%／'+(autoSize?'最大化（自動）':'設定上限：'+sizeCap+'%');
  $('sizeMax').setAttribute('aria-pressed',String(autoSize));
  $('sizePlus').disabled=autoSize||sizeCap>=MANUAL_MAX;
  $('sizeMinus').disabled=!autoSize&&sizeCap<=MANUAL_MIN;
@@ -590,7 +619,42 @@ function render(){renderInto($('stage'),$('presentFrame'),slides,idx,step);updat
 function next(){if(step<answerNodes($('stage')).length){step++;update();}else if(idx<slides.length-1){idx++;step=0;render();}}
 function prev(){if(step>0){step--;update();}else if(idx>0){idx--;step=0;render();step=answerNodes($('stage')).length;update();}}
 function movePage(delta){const target=idx+delta;if(target<0||target>=slides.length)return;idx=target;step=0;render();}
-function preview(){previewSlides=splitSlides($('source').value);previewIndex=Math.min(previewIndex,previewSlides.length-1);renderInto($('previewStage'),$('previewFrame'),previewSlides,previewIndex,previewStep);const n=answerNodes($('previewStage')).length;previewStep=Math.min(previewStep,n);$('pStatus').textContent=(previewIndex+1)+' / '+previewSlides.length+' · '+previewStep+'/'+n;$('pPrev').disabled=previewIndex===0;$('pNext').disabled=previewIndex===previewSlides.length-1;$('pReveal').disabled=n===0;$('pReveal').textContent=previewStep===n&&n>0?'解答を隠す':'解答表示';$('promptText').value=makePrompt();}
+function preview(){
+ previewSlides=splitSlides($('source').value);previewIndex=Math.max(0,Math.min(previewIndex,previewSlides.length-1));
+ renderInto($('previewStage'),$('previewFrame'),previewSlides,previewIndex,previewStep);
+ const n=answerNodes($('previewStage')).length;previewStep=Math.min(previewStep,n);
+ $('pStatus').textContent=(previewIndex+1)+' / '+previewSlides.length+' · '+previewStep+'/'+n;
+ $('pPrev').disabled=previewIndex===0;$('pNext').disabled=previewIndex===previewSlides.length-1;
+ $('pReveal').disabled=n===0;$('pReveal').textContent=previewStep===n&&n>0?'解答を隠す':'解答表示';
+ $('promptText').value=makePrompt();
+}
+// Forward sync on cursor movement only; do not rebuild an unchanged page.
+function followCaret(force=false){
+ if(!document.body.classList.contains('editing'))return;
+ const target=caretPage($('source'));
+ if(force||target!==previewIndex){previewIndex=target;previewStep=0;preview();}
+}
+// Move the textarea itself, including on browsers where setting a selection
+// does not reliably scroll it into view. Mirror the actual wrapping width.
+function scrollSourceTo(a,offset){
+ if(!a.clientWidth||!a.clientHeight)return;
+ const cs=getComputedStyle(a),mirror=document.createElement('div'),mark=document.createElement('span');
+ Object.assign(mirror.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',pointerEvents:'none',width:a.clientWidth+'px',height:'auto',boxSizing:'border-box',whiteSpace:'pre-wrap',overflowWrap:'break-word',wordBreak:cs.wordBreak,padding:cs.padding,border:'0',margin:'0',fontFamily:cs.fontFamily,fontSize:cs.fontSize,fontWeight:cs.fontWeight,fontStyle:cs.fontStyle,lineHeight:cs.lineHeight,letterSpacing:cs.letterSpacing,tabSize:cs.tabSize,direction:cs.direction});
+ mirror.textContent=a.value.slice(0,offset);mark.textContent='\u200b';mirror.append(mark);
+ document.body.append(mirror);
+ try{const y=mark.getBoundingClientRect().top-mirror.getBoundingClientRect().top;a.scrollTop=Math.max(0,y-parseFloat(cs.paddingTop||'0'));a.scrollLeft=0;}finally{mirror.remove();}
+}
+function goPreviewPage(index){
+ const a=$('source'),records=slideRecords(a.value),target=Math.max(0,Math.min(index,records.length-1));
+ previewIndex=target;previewStep=0;
+ const offset=records[target].contentStart;
+ a.setSelectionRange(offset,offset);a.focus({preventScroll:true});scrollSourceTo(a,offset);
+ preview();
+}
+function onSourceSelection(){if(document.activeElement===$('source'))followCaret();}
+for(const event of ['select','selectionchange','keyup','click','focus'])$('source').addEventListener(event,onSourceSelection);
+document.addEventListener('selectionchange',onSourceSelection);
+
 // Keep the editor's own history: browser-native history cannot reliably
 // combine programmatic textarea changes and ordinary input.
 let undoStack=[],redoStack=[],lastEdit=null,beforeEdit=null,compositionBase=null;
@@ -598,24 +662,24 @@ function snapshot(){const a=$('source');return {text:a.value,start:a.selectionSt
 function syncHistoryButtons(){$('undoEdit').disabled=undoStack.length===0;$('redoEdit').disabled=redoStack.length===0;}
 function resetHistory(){undoStack=[];redoStack=[];lastEdit=snapshot();beforeEdit=null;compositionBase=null;syncHistoryButtons();}
 function recordEdit(previous){const now=snapshot();if(previous&&previous.text!==now.text){undoStack.push(previous);if(undoStack.length>100)undoStack.shift();redoStack=[];}lastEdit=now;beforeEdit=null;syncHistoryButtons();}
-function restoreEdit(entry){const a=$('source');a.value=entry.text;a.focus();a.setSelectionRange(entry.start,entry.end,entry.direction);a.scrollTop=entry.scroll;lastEdit=snapshot();beforeEdit=null;previewStep=0;preview();syncHistoryButtons();}
+function restoreEdit(entry){const a=$('source');a.value=entry.text;a.setSelectionRange(entry.start,entry.end,entry.direction);a.focus({preventScroll:true});a.scrollTop=entry.scroll;lastEdit=snapshot();beforeEdit=null;followCaret(true);syncHistoryButtons();}
 function undoEdit(){if(!undoStack.length||compositionBase)return;redoStack.push(snapshot());restoreEdit(undoStack.pop());$('msg').textContent='直前の編集を元に戻しました。';}
 function redoEdit(){if(!redoStack.length||compositionBase)return;undoStack.push(snapshot());restoreEdit(redoStack.pop());$('msg').textContent='取り消した編集をやり直しました。';}
 $('undoEdit').onclick=undoEdit;$('redoEdit').onclick=redoEdit;
 $('source').addEventListener('beforeinput',e=>{if(e.inputType==='historyUndo'||e.inputType==='historyRedo'){if(e.cancelable){e.preventDefault();(e.inputType==='historyUndo'?undoEdit:redoEdit)();}return;}if(!compositionBase)beforeEdit=snapshot();});
 $('source').addEventListener('compositionstart',()=>{compositionBase=snapshot();beforeEdit=null;});
-$('source').addEventListener('compositionend',()=>{if(compositionBase){const base=compositionBase;compositionBase=null;recordEdit(base);}});
+$('source').addEventListener('compositionend',()=>{if(compositionBase){const base=compositionBase;compositionBase=null;recordEdit(base);followCaret(true);}});
 document.addEventListener('keydown',e=>{if($('printDialog').open||$('aboutDialog').open||$('fontDialog').open||!document.body.classList.contains('editing')||e.isComposing||compositionBase||e.altKey||!(e.metaKey||e.ctrlKey))return;if(e.target===$('promptText'))return;const k=e.key.toLowerCase();if(k==='z'||(k==='y'&&!e.metaKey)){e.preventDefault();if(k==='y'||e.shiftKey)redoEdit();else undoEdit();}});
-function loadSample(kind){const a=$('source');if(a.value.trim()&&!confirm('現在の編集欄の原稿を置き換えますか？'))return;const samples=JSON.parse($('sampleData').textContent),previous=snapshot();a.value=kind==='new'?'# ':samples[kind];recordEdit(previous);previewIndex=0;previewStep=0;preview();$('msg').textContent=kind==='plain'?'ルビのない原稿です。AI用の指示をコピーしてルビ付けを試せます。':kind==='complete'?'ルビ付け済みの完成見本を読み込みました。':'新しい原稿を入力してください。';a.focus();}
+function loadSample(kind){const a=$('source');if(a.value.trim()&&!confirm('現在の編集欄の原稿を置き換えますか？'))return;const samples=JSON.parse($('sampleData').textContent),previous=snapshot();a.value=kind==='new'?'# ':samples[kind];goPreviewPage(0);recordEdit(previous);$('msg').textContent=kind==='plain'?'ルビのない原稿です。AI用の指示をコピーしてルビ付けを試せます。':kind==='complete'?'ルビ付け済みの完成見本を読み込みました。':'新しい原稿を入力してください。';a.focus();}
 $('loadPlain').onclick=()=>loadSample('plain');
 $('loadComplete').onclick=()=>loadSample('complete');
 $('newSource').onclick=()=>loadSample('new');
 function makePrompt(){return '以下は日本語学習者向け教材の原稿です。全ての漢字に、文脈に適したひらがなの読みを [漢字|かんじ] の形式で付けてください。送り仮名は括弧の外に残してください。既存のルビは二重に振らないでください。本文、改行、見出し、Markdown記号、--- のスライド区切り、{答え} の非表示範囲を変更しないでください。非表示部分の漢字にもルビを付け、例：{勉強} → {[勉強|べんきょう]} のようにします。さらに、各行の日本語の文節境界（改行してよい位置すべて）に // を入れてください。// のある行では、空白や句読点の位置も // がなければ改行しません。句読点は直前の文節に含め、句読点の後で改行してよい場合は直後に // を入れてください。例：私は毎朝電車で学校へ行きます。 → [私|わたし]は//[毎朝|まいあさ]//[電車|でんしゃ]で//[学校|がっこう]へ//[行|い]きます。行頭・行末には不要です。既存の // は尊重し、重複させないでください。適切な文節ごとに漏れなく指定し、極端に長いまとまりを避けてください。ルビ記法の内部、{答え} の内部、コード、URLには // を追加しないでください。隠す解答は一つのまとまりとして扱い、その前後の自然な文節境界を指定してください。既存の改行、文面、空白や記号を変更せず、リテラルの // はエスケープし、既存のエスケープを維持してください。説明やコードフェンスを付けず、変換後の原稿のみを返してください。\n\n'+$('source').value;}
 $('next').onclick=()=>{next();$('stage').focus()};$('prev').onclick=()=>{prev();$('stage').focus()};$('pagePrev').onclick=()=>{movePage(-1);$('stage').focus()};$('pageNext').onclick=()=>{movePage(1);$('stage').focus()};$('stage').onclick=next;$('reset').onclick=()=>{idx=0;step=0;render()};
 $('full').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();$('stage').focus()}catch(e){alert('全画面にできない場合はブラウザの全画面機能をお使いください。')}};
-$('editBtn').onclick=()=>{$('source').value=applied;resetHistory();previewIndex=idx;previewStep=0;document.body.classList.add('editing');preview();$('source').focus()};$('cancel').onclick=()=>{$('source').value=applied;document.body.classList.remove('editing');render()};$('apply').onclick=()=>{applied=$('source').value;slides=splitSlides(applied);idx=0;step=0;document.body.classList.remove('editing');render()};
-$('source').oninput=(e)=>{if(e?.inputType==='historyUndo'||e?.inputType==='historyRedo'){const expected=lastEdit;if(expected){restoreEdit(expected);(e.inputType==='historyUndo'?undoEdit:redoEdit)();}return;}if(!compositionBase)recordEdit(beforeEdit||lastEdit);previewStep=0;preview()};$('pPrev').onclick=()=>{previewIndex--;previewStep=0;preview()};$('pNext').onclick=()=>{previewIndex++;previewStep=0;preview()};$('pReveal').onclick=()=>{const n=answerNodes($('previewStage')).length;previewStep=previewStep===n?0:previewStep+1;preview()};
-$('hideSel').onclick=()=>{const a=$('source'),start=a.selectionStart,end=a.selectionEnd;if(start===end){$('msg').textContent='隠したい文字を選択してから押してください。';a.focus();return;}const selected=a.value.slice(start,end);if(/[\r\n]/.test(selected)){$('msg').textContent='一行の範囲を選択してください。';a.focus();return;}const previous=snapshot();a.setRangeText('{'+selected+'}',start,end,'select');a.focus();recordEdit(previous);$('msg').textContent='選択部分を非表示に指定しました。';previewStep=0;preview()};
+$('editBtn').onclick=()=>{$('source').value=applied;document.body.classList.add('editing');goPreviewPage(idx);resetHistory()};$('cancel').onclick=()=>{$('source').value=applied;document.body.classList.remove('editing');render()};$('apply').onclick=()=>{applied=$('source').value;slides=splitSlides(applied);idx=0;step=0;document.body.classList.remove('editing');render()};
+$('source').oninput=(e)=>{if(e?.inputType==='historyUndo'||e?.inputType==='historyRedo'){const expected=lastEdit;if(expected){restoreEdit(expected);(e.inputType==='historyUndo'?undoEdit:redoEdit)();}return;}if(!compositionBase)recordEdit(beforeEdit||lastEdit);followCaret(true)};$('pPrev').onclick=()=>goPreviewPage(previewIndex-1);$('pNext').onclick=()=>goPreviewPage(previewIndex+1);$('pReveal').onclick=()=>{const n=answerNodes($('previewStage')).length;previewStep=previewStep===n?0:previewStep+1;preview()};
+$('hideSel').onclick=()=>{const a=$('source'),start=a.selectionStart,end=a.selectionEnd;if(start===end){$('msg').textContent='隠したい文字を選択してから押してください。';a.focus();return;}const selected=a.value.slice(start,end);if(/[\r\n]/.test(selected)){$('msg').textContent='一行の範囲を選択してください。';a.focus();return;}const previous=snapshot();a.setRangeText('{'+selected+'}',start,end,'select');a.focus();recordEdit(previous);$('msg').textContent='選択部分を非表示に指定しました。';followCaret(true)};
 $('copyPrompt').onclick=async()=>{const prompt=makePrompt();$('promptText').value=prompt;try{await navigator.clipboard.writeText(prompt);$('msg').textContent='指示と原稿をコピーしました。AIのチャット欄に貼り付けてください。';}catch(e){$('promptText').closest('details').open=true;$('promptText').focus();$('promptText').select();$('msg').textContent='選択した指示をコピーしてください（⌘C / Ctrl+C）。';}};
 let importGeneration=0;
 $('importBtn').onclick=()=>{
@@ -638,7 +702,7 @@ $('importFile').onchange=async()=>{
   if(contents.includes('\u0000'))throw new Error('テキスト形式ではありません。');
   if(contents===$('source').value){$('msg').textContent='原稿の内容に変更はありません：'+file.name;return;}
   const previous=snapshot();
-  $('source').value=contents;recordEdit(previous);previewIndex=0;previewStep=0;preview();
+  $('source').value=contents;goPreviewPage(0);recordEdit(previous);
   $('msg').textContent='原稿を読み込みました：'+file.name+'（同じファイルも選び直せます）';
  }catch(e){
   if(token!==importGeneration)return;
